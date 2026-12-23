@@ -56,23 +56,22 @@ form .lk{border:0;background:none;padding:8px 4px;text-decoration:underline;text
 </div></section>
 <style>
 #pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;border-block:2px solid var(--ink)}#pil div{padding:12px 0}#pil b{display:block;font:900 28px/1.3 "Noto Serif TC",serif}
-#two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}#two article{background:var(--bg);border-radius:6px;padding:16px;display:grid;gap:6px;align-content:start}#two h3{margin:0;font-size:18px}#two .big{font-size:30px;color:var(--acc)}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:48px}details>*+*{margin-bottom:14px}
+#two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}#two article{background:var(--bg);border-radius:6px;padding:16px;display:grid;gap:6px;align-content:start}#two h3{margin:0;font-size:18px}#two .big{font-size:30px;color:var(--acc)}
 </style>
-<section class="band" style="background:var(--pale)"><div class="in two">
-<div class="stk"><h2>依生日看今日、明日</h2><div id="pil"></div><p id="pl" class="mut"></p></div>
-<div class="stk"><div id="two" aria-live="polite"></div><p class="mut">以生年天干為年命，看它落在當天日盤哪一宮；日干是輔助參考。沖合以生肖對當日地支。上方羅盤的吉門方位人人相同，這裡才是個人部分。各流派看法不同。</p></div>
+<section class="band" style="background:var(--pale)"><div class="in stk">
+<h2>依生日看今日、明日</h2><div id="two" aria-live="polite"></div>
+<details><summary>查看八字與判斷方式</summary><div id="pil"></div><p id="pl" class="mut"></p><p>「年命」是出生年的天干，看它落在當天日盤哪一門，當作個人當天的狀況。「日干」是出生日的天干，當輔助參考。沖合是拿生肖比對當天的地支。月柱和時柱只供對照，不影響結果。各流派看法不同。</p></details>
 </div></section>
 <style>
-#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}#days button{padding:10px 4px;text-align:center;line-height:1.45;background:var(--bg)}#days b{display:block;font-size:20px;font-family:"Noto Serif TC",serif}#days small{font-size:13px;display:block}#days .top{background:var(--gold);border-color:var(--gold);color:#2a0d08}#days [aria-pressed=true]{outline:3px solid var(--red);outline-offset:1px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}#days button{padding:10px 4px;text-align:center;line-height:1.45;background:var(--bg)}#days b{display:block;font-size:20px;font-family:"Noto Serif TC",serif}#days small{font-size:13px;display:block}#days i{display:inline-block;font-style:normal;font-size:13px;line-height:1.5;padding:0 6px;border-radius:4px;margin-top:4px;border:1px solid currentColor}#days i.g{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}#days i.x{background:#1d1412;border-color:#1d1412;color:#fff;font-weight:700}
+#days .top{background:var(--gold);border-color:var(--gold);color:#2a0d08}#days [aria-pressed=true]{outline:3px solid var(--red);outline-offset:1px}
 @media(max-width:680px){#days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
-<section class="band" style="background:var(--pale)"><div class="in stk"><h2 id="dh"></h2><p id="dn"></p><div id="days"></div><p class="mut">大字是日盤方位，小字是同一方位的月盤門、年盤門。黃底表示三盤同門最多的日子。</p></div></section>
+<section class="band" style="background:var(--pale)"><div class="in stk"><h2 id="dh"></h2><p id="dn"></p><p id="dp" style="font-weight:700"></p><div id="days"></div><p class="mut">大字是日盤方位，小字是同一方位的月盤門、年盤門，這部分人人相同。黃底表示三盤同門最多的日子。<span id="dl"></span></p></div></section>
 <style>
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}#grid div{background:var(--bg);padding:12px 4px;text-align:center;font-size:14px}#grid b{display:block;font:900 24px/1.3 "Noto Serif TC",serif}#grid .on{background:var(--red);color:#fff}
 </style>
-<section class="band"><div class="in two">
-<div class="stk"><h2 id="gh"></h2><div id="grid"></div><p class="mut">每宮依序是方位、門、九星與地盤干。上南下北，和羅盤相反。</p></div>
-</div></section>
 <style>#cmd{white-space:pre-wrap;background:var(--bg);padding:16px;border-radius:6px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}#clock{font-size:52px;font-variant-numeric:tabular-nums}#favs .row{padding:6px 0;border-bottom:1px solid var(--line)}#favs .row button:first-child{flex:1;text-align:start}</style>
 <section class="band" style="background:var(--pale)"><div class="in two">
 <div class="stk"><h2>待方位行程</h2><div class="three"><label>開始<input type="time" id="st" value="10:00"></label><label>停留分鐘<input type="number" id="stay" min="1" max="600" value="40"></label><label>回家後分鐘<input type="number" id="rest" min="0" max="600" value="30"></label></div>
@@ -80,10 +79,11 @@ form .lk{border:0;background:none;padding:8px 4px;text-decoration:underline;text
 <div class="stk"><h2>停留倒數</h2><p class="big" id="clock"></p><div class="row"><button class="go" id="run">開始倒數</button><button id="stop">取消</button></div><p class="mut" id="clm" role="status">倒數時請保持網頁開啟。</p>
 <h2>我的收藏</h2><div class="row"><button id="fav">收藏這天</button><button id="wipe">清除本機資料</button></div><p class="mut" id="fvm" role="status">只留在這個瀏覽器。</p><div id="favs"></div></div>
 </div></section>
-<section class="band"><div class="in stk"><h2>排盤規則</h2>
+<section class="band"><div class="in"><details><summary id="gh"></summary><div id="grid"></div><p class="mut">每宮依序是方位、門、九星與地盤干。上南下北，和羅盤相反。</p></details>
+<details><summary>排盤規則與資料來源</summary>
 <p>日盤依《奇門遁甲統宗》附日奇門起例：子午日二局、丑未六局、寅申一局、卯酉八局、辰戌四局、巳亥九局。甲子日休門起坎一，三日移一宮，不入中五。天蓬甲子日起艮八，逐日順移。</p>
 <p>月盤與年盤用陰遁轉盤，中五寄坤二。年盤以 1864 年起上元，三元用一、四、七局。月盤依年干支每五年輪一、四、七局。國曆午夜換日，立春換年，節令換月，月、年干支以當日正午為準。</p>
-<p class="mut">各流派的日家奇門起法不同，結果可能不一樣。內容為傳統民俗參考，請以安全與實際需要為先。地點資料來自 Esri，推薦時取門位左右 22.5° 內偏角最小者，同角度取較近的，請自行確認營業時間。曆法換算使用 lunar-javascript（MIT 授權，6tail）。</p></div></section>
+<p class="mut">各流派的日家奇門起法不同，結果可能不一樣。內容為傳統民俗參考，請以安全與實際需要為先。地點資料來自 Esri，推薦時取門位左右 22.5° 內偏角最小者，同角度取較近的，請自行確認營業時間。曆法換算使用 lunar-javascript（MIT 授權，6tail）。</p></details></div></section>
 </main>
 <script src="lunar.js"></script><script src="qimen.js"></script>
 <script>{
@@ -129,11 +129,8 @@ function draw(){const all=chart(S.date),c=all[S.kind],i=idx(c,S.gate),b=i*45,d=d
   const q=$('place').value.trim(),z=ll(q);
   if(!q)$('chk').textContent='';else if(!h)$('chk').textContent='請先填住家座標。';else if(!z)$('chk').textContent='讀不到這個地點的座標。';
   else{const r=rel(h,z),k=Math.round(r.b/45)%8,g=c.gates[RING[k]],off=Math.abs((r.b-k*45+540)%360-180);$('chk').textContent=r.km<.02?'這個地點和住家幾乎重疊，無法判斷方位。':`${g===S.gate?'符合':'不符合'}：在${DIR[k]} ${r.b.toFixed(1)}°，屬${g}門，離家 ${r.km.toFixed(2)} 公里，偏離中心線 ${off.toFixed(1)}°${off>18?'，接近交界':''}。`}
-  const ds=[];for(let n=0;n<14;n++){const s=add(S.base,n);if(!okd(s))break;const a=chart(s),k=idx(a.day,S.gate),p=RING[k];ds.push({s,k,m:a.month.gates[p],y:a.year.gates[p]})}
-  ds.forEach(x=>x.n=1+(x.m===S.gate)+(x.y===S.gate));const mx=Math.max(...ds.map(x=>x.n));
-  $('dh').textContent=`十四日${S.gate}門方位`;$('dn').textContent=mx>1?`這段期間有 ${ds.filter(x=>x.n===mx).length} 天三盤中有 ${mx} 盤同為${S.gate}門。`:'這段期間沒有月盤或年盤同門的日子。';
-  $('days').innerHTML=ds.map(x=>`<button data-s="${x.s}" class="${mx>1&&x.n===mx?'top':''}" aria-pressed="${x.s===S.date}"><small>${+x.s.slice(5,7)}/${+x.s.slice(8)} ${WK[dt(x.s).getDay()]}</small><b>${DIR[x.k]}</b><small>月${x.m} 年${x.y}</small></button>`).join('');
-  $('gh').textContent='九宮'+KIND[S.kind];$('grid').innerHTML=[4,9,2,3,5,7,8,1,6].map(p=>{const g=c.gates[p],s=c.stars[p];return`<div class="${g===S.gate?'on':''}">${p===5?'中央':DIR[RING.indexOf(p)]} ${PN[p]}<b>${g?g+'門':'中宮'}</b>${s?'天'+[...s].join('、天'):'寄坤二'} ${c.earth[p]}</div>`}).join('');
+  days();
+  $('gh').textContent='查看九宮'+KIND[S.kind];$('grid').innerHTML=[4,9,2,3,5,7,8,1,6].map(p=>{const g=c.gates[p],s=c.stars[p];return`<div class="${g===S.gate?'on':''}">${p===5?'中央':DIR[RING.indexOf(p)]} ${PN[p]}<b>${g?g+'門':'中宮'}</b>${s?'天'+[...s].join('、天'):'寄坤二'} ${c.earth[p]}</div>`}).join('');
   pillars();text()}
 const API='https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&';
 const TYPES=[['Convenience Store','便利商店'],['Coffee Shop','咖啡廳'],['','超市','全聯福利中心'],['Park','公園'],['Library','圖書館'],['Fast Food','速食店'],['Shopping Center','購物中心'],['Department Store','百貨公司']];
@@ -151,7 +148,7 @@ async function find(h,b,km){const me=++seq,key=[h,b,km].join();
     const rs=await Promise.allSettled(TYPES.map(([t,,w])=>ask({...(w?{SingleLine:w}:{category:t}),location:c[1].toFixed(6)+','+c[0].toFixed(6),searchExtent:e,maxLocations:50,outFields:'PlaceName,Place_addr',langCode:'ZH'})));
     if(rs.every(r=>r.status==='rejected')){if(me===seq)show(null,inClaude?'Claude 上的頁面連不到店家查詢服務。請用下載的檔案版，或點旁邊的 Google 地圖類別。':'店家查詢失敗，請檢查網路後再按一次生成。');return}
     const seen=new Set(),l=[];rs.forEach((r,k)=>r.status==='fulfilled'&&r.value.forEach(p=>{const y=+p.location?.y,x=+p.location?.x,n=String(p.attributes?.PlaceName||p.address||'');if(!n||TYPES[k][2]&&!n.includes('全聯')||!isFinite(x)||!isFinite(y))return;
-      const q=rel(h,[y,x]),off=Math.abs((q.b-b+540)%360-180),id=n+y.toFixed(3)+x.toFixed(3);if(off>22.5||q.km>km||q.km<.05||seen.has(id))return;seen.add(id);l.push({name:n,type:TYPES[k][1],addr:String(p.attributes?.Place_addr||''),at:y.toFixed(6)+','+x.toFixed(6),km:q.km,b:q.b,off})}));
+      const q=rel(h,[y,x]),off=Math.abs((q.b-b+540)%360-180),id=n.toLowerCase().replace(/\s/g,'')+y.toFixed(3)+x.toFixed(3);if(off>22.5||q.km>km||q.km<.05||seen.has(id))return;seen.add(id);l.push({name:n,type:TYPES[k][1],addr:String(p.attributes?.Place_addr||''),at:y.toFixed(6)+','+x.toFixed(6),km:q.km,b:q.b,off})}));
     l.sort((x,y)=>Math.round(x.off*10)-Math.round(y.off*10)||x.km-y.km);memo[key]=l;if(rs.some(r=>r.status==='rejected'))setTimeout(()=>delete memo[key],0)
     if(me===seq)show(l,'這個範圍內沒有找到地點，請放大搜尋範圍或換一個門。',h);return}
   show(memo[key],'這個範圍內沒有找到地點，請放大搜尋範圍或換一個門。',h)}
@@ -163,6 +160,7 @@ async function gen(){const q=$('home').value.trim(),m=t=>$('msg').textContent=t;
       H={q,at:[+a.location.y,+a.location.x],label:String(a.address)};m(/Address$/.test(t)||t==='POI'?'':'只找到路段或大概位置，方位可能有偏差。可改填 Google 地圖上的住家座標。')}
     catch{return m(inClaude?'Claude 上的頁面連不到地址查詢服務。請用下載的檔案版，或在這裡改填經緯度。':'地址查詢失敗，請檢查網路後再試，或改填經緯度。')}finally{$('gen').disabled=false}}
   S.ran=1;draw();$('res').scrollIntoView({block:'start'})}
+function four(){const s=bdv();if(!s)return null;const e=Solar.fromYmdHms(...s.split('-').map(Number),12,0,0).getLunar().getEightChar(),h=$('bh').value;if(h!==''){const x=Solar.fromYmdHms(...s.split('-').map(Number),+h===0?0:+h===12?23:+h*2,h==='0'||h==='12'?30:0,0).getLunar().getEightChar();x.setSect(2);return[x.getYear(),x.getMonth(),x.getDay()]}e.setSect(2);return[e.getYear(),e.getMonth(),e.getDay()]}
 function bdv(){const m=$('bd').value.trim().match(/^(\d{4})[-\/.]?(\d{1,2})[-\/.]?(\d{1,2})$/);if(!m)return'';const s=m[1]+'-'+p2(+m[2])+'-'+p2(+m[3]);return okd(s)&&iso(dt(s))===s?s:''}
 const HS='甲乙丙丁戊己庚辛壬癸',EB='子丑寅卯辰巳午未申酉戌亥',ZO='鼠牛虎兔龍蛇馬羊猴雞狗豬';
 const LV={開:'吉門',休:'吉門',生:'吉門',景:'中平',杜:'中平',傷:'凶門',死:'凶門',驚:'凶門'},ADV={開:'適合開展新事、出門洽談。',休:'適合休息、會面、談和。',生:'適合求財、處理家務與置產。',景:'適合考試、文書與宣傳。',杜:'宜低調，適合整理與規劃。',傷:'避免衝動爭執，留意碰撞。',死:'重大決定可緩，以靜制動。',驚:'說話留餘地，避免口舌。'};
@@ -171,6 +169,15 @@ function clash(y,d){const a=EB.indexOf(y[1]),b=EB.indexOf(d[1]),z='屬'+ZO[a],n=
 function mine(v){if(!v){$('two').innerHTML='<article><h3>還沒有生日</h3><p>在上方表單填好後，這裡會並排顯示今日和明日。</p></article>';return}
   const t=iso(new Date());$('two').innerHTML=[['今日',t],['明日',add(t,1)]].map(([n,s])=>{const c=chart(s).day,y=fall(v[0],c),d=fall(v[2],c),k=idx(c,S.gate);
     return`<article><h3>${n} ${+s.slice(5,7)}/${+s.slice(8)}（${WK[dt(s).getDay()]}）${c.gz}日</h3><p class="big">${y.g}門，${LV[y.g]}</p><p>年命${v[0][0]}落${y.d}。${ADV[y.g]}</p><p>日干${v[2][0]}落${d.d}${d.g}門，${LV[d.g]}。</p><p>${clash(v[0],c.gz).replace('今日','當日')}</p><p><b>${NEED[S.need][0]}可往${DIR[k]}</b>（${S.gate}門 ${k*45}°）</p></article>`}).join('')}
+function days(){const v=four();
+  const ds=[];for(let n=0;n<14;n++){const s=add(S.base,n);if(!okd(s))break;const a=chart(s),k=idx(a.day,S.gate),p=RING[k];const q=v?fall(v[0],a.day).g:'';ds.push({s,k,q,c:v&&(EB.indexOf(a.day.gz[1])-EB.indexOf(v[0][1])+12)%12===6,m:a.month.gates[p],y:a.year.gates[p]})}
+  ds.forEach(x=>x.n=1+(x.m===S.gate)+(x.y===S.gate));const mx=Math.max(...ds.map(x=>x.n));
+  $('dh').textContent=`十四日${S.gate}門方位`;$('dn').textContent=mx>1?`這段期間有 ${ds.filter(x=>x.n===mx).length} 天三盤中有 ${mx} 盤同為${S.gate}門。`:'這段期間沒有月盤或年盤同門的日子。';
+  $('days').innerHTML=ds.map(x=>`<button data-s="${x.s}" class="${mx>1&&x.n===mx?'top':''}" aria-pressed="${x.s===S.date}"><small>${+x.s.slice(5,7)}/${+x.s.slice(8)} ${WK[dt(x.s).getDay()]}</small><b>${DIR[x.k]}</b><small>月${x.m} 年${x.y}</small>${x.q?`<i class="${LV[x.q]==='吉門'?'g':''}">你 ${x.q}門</i>`:''}${x.c?' <i class="x">沖</i>':''}</button>`).join('');
+  const ok=ds.filter(x=>LV[x.q]==='吉門'&&!x.c),md=x=>+x.s.slice(5,7)+'/'+ +x.s.slice(8),ch=ds.filter(x=>x.c);
+  $('dp').textContent=!v?'填入生日後，會標出你個人的吉門日和相沖日。':`你的吉門日：${ok.map(md).join('、')||'這段期間沒有'}。${ch.length?`和生肖相沖：${ch.map(md).join('、')}。`:''}`;
+  $('dl').textContent=v?'「你」後面是年命當天落的門，紅色是吉門（開、休、生），「沖」是和你的生肖相沖。':'';
+}
 function pillars(){const s=bdv(),h=$('bh').value;let v=['','','',''],t='在上方表單填入生日後顯示。';
   if(okd(s)){const[y,m,d]=s.split('-').map(Number),H=h===''?12:+h===0?0:+h===12?23:+h*2,l=Solar.fromYmdHms(y,m,d,H,h==='0'||h==='12'?30:0,0).getLunar(),e=l.getEightChar();e.setSect(2);v=[e.getYear(),e.getMonth(),e.getDay(),h===''?'':e.getTime()];t='農曆'+l.toString()+'。以時辰中點計算，交節前後出生者請再核對。'}
   mine(okd(s)?v:null);$('pil').innerHTML=['年柱','月柱','日柱','時柱'].map((n,i)=>`<div>${n}<b>${v[i]||'－'}</b></div>`).join('');$('pl').textContent=t}
@@ -181,7 +188,7 @@ $('kinds').onclick=e=>{const v=e.target.dataset.v;if(v){S.kind=v;draw()}};
 const pick=e=>{const g=e.target.closest('[data-g]');if(g){S.gate=g.dataset.g;draw()}};$('dial').onclick=pick;$('dial').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
 $('days').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(b.dataset.s)};
 $('date').onchange=e=>go(e.target.value,1);$('prev').onclick=()=>go(add(S.date,-1));$('next').onclick=()=>go(add(S.date,1));$('today').onclick=()=>go(iso(new Date()),1);
-for(const i of['home','place'])$(i).oninput=draw;$('km').onchange=draw;for(const i of['st','stay','rest'])$(i).oninput=text;$('bd').oninput=$('bh').onchange=pillars;$('form').onsubmit=e=>{e.preventDefault();gen()};
+for(const i of['home','place'])$(i).oninput=draw;$('km').onchange=draw;for(const i of['st','stay','rest'])$(i).oninput=text;$('bd').oninput=$('bh').onchange=()=>{pillars();days()};$('form').onsubmit=e=>{e.preventDefault();gen()};
 $('demo').onclick=()=>{$('bd').value='20000101';$('bh').value='7';$('home').value='台北市信義區市府路1號';$('msg').textContent='已載入範例，按下生成即可。';draw()};
 $('apply').onclick=()=>{const o=get();if(!o.home&&!o.bd)return void($('svm').textContent='還沒有儲存過個人資料。');for(const i of['home','bd','bh'])if(typeof o[i]==='string')$(i).value=o[i];$('svm').textContent='已套用個人資料。';draw()};
 if(inClaude||!navigator.geolocation)$('geo').hidden=true;$('geo').onclick=()=>{$('msg').textContent='正在定位…';navigator.geolocation.getCurrentPosition(p=>{$('home').value=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);$('msg').textContent=`已定位，誤差約 ${Math.round(p.coords.accuracy)} 公尺。`;draw()},()=>$('msg').textContent='無法定位，請改填地址。',{enableHighAccuracy:true,timeout:15e3})};
