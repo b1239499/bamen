@@ -21,39 +21,46 @@ label{display:block;font-weight:500;font-size:15px}label input,label select{marg
 </style></head><body>
 <style>
 .hero{background:var(--red);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 44px;align-items:start}
-.hero header{grid-column:1/-1;display:grid;gap:14px}.hero h1{font-size:clamp(32px,4.5vw,46px)}
+.hero header{grid-column:1/-1;display:grid;gap:14px}.hero h1{font-size:22px}
+.hero .lead{font-size:18px;max-width:36em}.how{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.how li{counter-increment:n;background:var(--redd);border-radius:8px;padding:12px 14px;font-size:15px}.how b{display:block;font-size:17px}.how b::before{content:counter(n) ". ";color:var(--gold)}
+form [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0d08;font-weight:700}form details{border-bottom:1px solid var(--line)}
 .hero .dk button{background:var(--redd);border-color:#ffffff55;color:#fff}.hero .dk button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0d08;font-weight:700}
 form{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(18px,2.5vw,28px);display:grid;gap:14px}form h2{font-size:24px}form .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
 form .lk{border:0;background:none;padding:8px 4px;text-decoration:underline;text-underline-offset:4px;min-height:44px}form .go{min-height:52px;font-weight:700}#msg{font-weight:700;color:var(--acc)}#msg:empty{display:none}
-#ans{font-size:clamp(28px,4vw,40px);color:var(--gold)}#dial{width:100%;max-width:560px;display:block;margin:auto}#dial text{font-family:"Noto Serif TC","Songti TC",serif;text-anchor:middle;dominant-baseline:central}#dial g[role=button]{cursor:pointer}
-@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+#ans{font-size:clamp(34px,6vw,58px);color:var(--gold)}#dial{width:100%;max-width:560px;display:block;margin:auto}#dial text{font-family:"Noto Serif TC","Songti TC",serif;text-anchor:middle;dominant-baseline:central}#dial g[role=button]{cursor:pointer}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr);gap:6px}.how li{padding:8px 12px}}
 </style>
 <div class="band hero"><div class="in">
-<header class="dk"><h1>八門出行盤</h1><div class="row" id="needs" role="group" aria-label="生活需求"></div></header>
+<header class="dk"><h1>八門出行盤</h1><p id="ans" class="big" aria-live="polite"></p>
+<p class="lead">老一輩相信每天都有一個好方位。往那邊走走、待一會兒再回家，討個好兆頭。</p>
+<ol class="how"><li><b>填地址</b>告訴我們你家在哪</li><li><b>去推薦的地方</b>超商、公園、咖啡廳都行</li><li><b>待 40 分鐘再回家</b>重點是方向，不是那間店</li></ol></header>
 <form id="form" novalidate>
-<div class="hd"><h2>生辰與住家</h2><button type="button" class="lk" id="demo">載入範例</button></div>
-<div class="row"><button type="button" class="go" id="apply" style="min-height:44px">套用個人資料</button><button type="button" id="save">儲存個人資料</button></div>
-<p class="mut" id="svm" role="status">資料只儲存在目前瀏覽器。首次使用請先填寫並儲存。</p>
-<label>國曆出生日期<input id="bd" inputmode="numeric" autocomplete="off" placeholder="西元年月日，例如 20000101"></label>
-<label>出生時辰（台灣時間）<select id="bh"></select></label>
-<div><label>住家地址或經緯度<input id="home" autocomplete="off" placeholder="縣市、區、路段及門牌"></label><button type="button" class="lk" id="geo">我在家，使用定位</button></div>
-<div><div class="hd"><label for="date">查詢日期</label><span><button type="button" class="lk" id="useb">出生當天</button> <button type="button" class="lk" id="today">今天</button></span></div><input type="date" id="date" min="1901-01-01" max="2099-12-31"></div>
-<label>搜尋範圍<select id="km"><option value="0.5">500 公尺內</option><option value="1">1 公里內</option><option value="2" selected>2 公里內</option><option value="3">3 公里內</option><option value="5">5 公里內</option></select></label>
-<button class="go" id="gen">生成方位圖並推薦地點</button><p id="msg" role="status"></p>
-<p class="mut">生辰在本機換算，不會上傳。按下生成後，地址與搜尋範圍會送到 Esri 查詢；之後換門、換日期會自動重查。</p>
+<div><h2>你今天想求什麼？</h2><div class="row" id="needs" role="group" aria-label="今天想求什麼" style="margin-top:10px"></div></div>
+<div><label>你家地址<input id="home" autocomplete="off" placeholder="縣市、區、路名、門牌"></label><div class="row"><button type="button" class="lk" id="geo">我在家，用定位</button><button type="button" class="lk" id="demo">先看範例</button></div></div>
+<button class="go" id="gen">看今天去哪裡</button><p id="msg" role="status"></p>
+<details id="opt"><summary>加上生日，或改日期和距離</summary><div class="stk">
+<label>國曆生日（看你個人的今日、明日）<input id="bd" inputmode="numeric" autocomplete="off" placeholder="西元年月日，例如 20000101"></label>
+<label>出生時辰（可不填）<select id="bh"></select></label>
+<div><div class="hd"><label for="date">哪一天出門</label><span><button type="button" class="lk" id="useb">出生當天</button> <button type="button" class="lk" id="today">今天</button></span></div><input type="date" id="date" min="1901-01-01" max="2099-12-31"></div>
+<label>離家多遠<select id="km"><option value="0.5">500 公尺內</option><option value="1">1 公里內</option><option value="2" selected>2 公里內</option><option value="3">3 公里內</option><option value="5">5 公里內</option></select></label></div></details>
+<div class="row"><button type="button" id="save">記住我的資料</button><button type="button" id="apply">帶入上次的資料</button></div><p class="mut" id="svm" role="status">只存在這支手機或電腦。地址會送到 Esri 地圖服務查位置，生日不會送出。</p>
 </form>
 <div class="stk dk"><div class="row" id="kinds" role="group" aria-label="盤別"></div>
-<div aria-live="polite"><p class="big" id="ans"></p><p id="info"></p><p id="tip"></p></div>
+<div><p id="info"></p><p id="tip"></p></div>
 <svg id="dial" viewBox="0 0 600 600" aria-label="上北下南八門羅盤，點選方位可換門"></svg>
 <div class="row" style="justify-content:center"><button id="prev">前一天</button><button id="next">後一天</button></div></div>
 </div></div>
 <main>
 <style>#best{background:var(--pale);border-radius:8px;padding:20px;display:grid;gap:8px}#best .big{font-size:30px;color:var(--acc)}#more{margin:0;padding:0;list-style:none}#more li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}#more a{color:var(--acc);flex:none;padding:10px 0}</style>
-<section class="band" id="res"><div class="in two">
-<div class="stk"><h2 id="tgt"></h2><p id="from" class="mut"></p><div id="best" aria-live="polite"></div></div>
-<div class="stk"><ul id="more"></ul><p id="tgtp" class="mut"></p><div class="row" id="cats"></div>
-<label>檢查一個地點落在哪一門<input id="place" autocomplete="off" placeholder="貼上店家的座標或 Google 地圖網址"></label><p id="chk" role="status" style="font-weight:700"></p></div>
-</div></section>
+<style>#cmd{white-space:pre-wrap;background:var(--bg);padding:16px;border-radius:6px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}#clock{font-size:52px;font-variant-numeric:tabular-nums}#favs .row{padding:6px 0;border-bottom:1px solid var(--line)}#favs .row button:first-child{flex:1;text-align:start}</style>
+<style>.go3{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;margin-top:20px}.go3 h3{margin:0;font-size:21px}@media(max-width:680px){.go3{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="res"><div class="in"><h2 id="tgt"></h2><p id="from" class="mut"></p>
+<div class="go3"><div class="stk"><h3>1. 去這裡</h3><div id="best" aria-live="polite"></div>
+<details><summary>換一個地方</summary><ul id="more"></ul><p id="tgtp" class="mut"></p><div class="row" id="cats"></div><label style="margin-top:14px">我想去別的地方，方向對嗎？<input id="place" autocomplete="off" placeholder="貼上座標或 Google 地圖網址"></label><p id="chk" role="status" style="font-weight:700"></p></details></div>
+<div class="stk"><h3>2. 待 <span id="mm">40</span> 分鐘</h3><p>喝杯咖啡、散散步、滑手機都可以。</p><p class="big" id="clock"></p><div class="row"><button class="go" id="run">我到了，開始計時</button><button id="stop">取消</button></div><p class="mut" id="clm" role="status">時間到會響一聲，請讓這個畫面開著。</p>
+<h3>3. 直接回家</h3><p id="bk"></p>
+<details><summary>改時間，或傳給朋友</summary><div class="three"><label>幾點到<input type="time" id="st" value="10:00"></label><label>待幾分鐘<input type="number" id="stay" min="1" max="600" value="40"></label><label>回家後<input type="number" id="rest" min="0" max="600" value="30"></label></div><p class="mut">時間是常見做法的預設值，不是算出來的吉時，可以自己改。</p><p id="cmd" style="background:var(--pale)"></p><button class="go" id="copy">複製，傳給朋友</button><p id="cpm" role="status"></p></details></div></div>
+<p class="mut" style="margin-top:24px">這是民俗習慣，求個心安，沒有科學根據。請以安全和實際需要為先。</p></div></section>
 <style>
 #pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;border-block:2px solid var(--ink)}#pil div{padding:12px 0}#pil b{display:block;font:900 28px/1.3 "Noto Serif TC",serif}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:48px}details>*+*{margin-bottom:14px}
@@ -72,14 +79,10 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;
 <style>
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}#grid div{background:var(--bg);padding:12px 4px;text-align:center;font-size:14px}#grid b{display:block;font:900 24px/1.3 "Noto Serif TC",serif}#grid .on{background:var(--red);color:#fff}
 </style>
-<style>#cmd{white-space:pre-wrap;background:var(--bg);padding:16px;border-radius:6px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}#clock{font-size:52px;font-variant-numeric:tabular-nums}#favs .row{padding:6px 0;border-bottom:1px solid var(--line)}#favs .row button:first-child{flex:1;text-align:start}</style>
-<section class="band" style="background:var(--pale)"><div class="in two">
-<div class="stk"><h2>待方位行程</h2><div class="three"><label>開始<input type="time" id="st" value="10:00"></label><label>停留分鐘<input type="number" id="stay" min="1" max="600" value="40"></label><label>回家後分鐘<input type="number" id="rest" min="0" max="600" value="30"></label></div>
-<p class="mut">時間是預設值，請自行調整，並非排盤算出的吉時。</p><p id="cmd"></p><button class="go" id="copy">複製行程</button><p id="cpm" role="status"></p></div>
-<div class="stk"><h2>停留倒數</h2><p class="big" id="clock"></p><div class="row"><button class="go" id="run">開始倒數</button><button id="stop">取消</button></div><p class="mut" id="clm" role="status">倒數時請保持網頁開啟。</p>
-<h2>我的收藏</h2><div class="row"><button id="fav">收藏這天</button><button id="wipe">清除本機資料</button></div><p class="mut" id="fvm" role="status">只留在這個瀏覽器。</p><div id="favs"></div></div>
-</div></section>
-<section class="band"><div class="in"><details><summary id="gh"></summary><div id="grid"></div><p class="mut">每宮依序是方位、門、九星與地盤干。上南下北，和羅盤相反。</p></details>
+
+
+<section class="band"><div class="in"><details><summary>我的收藏</summary><div class="row"><button id="fav">收藏這天</button><button id="wipe">清除本機資料</button></div><p class="mut" id="fvm" role="status">只留在這個瀏覽器。</p><div id="favs"></div></details>
+<details><summary id="gh"></summary><div id="grid"></div><p class="mut">每宮依序是方位、門、九星與地盤干。上南下北，和羅盤相反。</p></details>
 <details><summary>排盤規則與資料來源</summary>
 <p>日盤依《奇門遁甲統宗》附日奇門起例：子午日二局、丑未六局、寅申一局、卯酉八局、辰戌四局、巳亥九局。甲子日休門起坎一，三日移一宮，不入中五。天蓬甲子日起艮八，逐日順移。</p>
 <p>月盤與年盤用陰遁轉盤，中五寄坤二。年盤以 1864 年起上元，三元用一、四、七局。月盤依年干支每五年輪一、四、七局。國曆午夜換日，立春換年，節令換月，月、年干支以當日正午為準。</p>
@@ -89,7 +92,7 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;
 <script>{
 const $=i=>document.getElementById(i),L=window,{RING,GATES}=Qimen;
 const DIR=['正北','東北','正東','東南','正南','西南','正西','西北'],PN={1:'坎一',2:'坤二',3:'震三',4:'巽四',5:'中五',6:'乾六',7:'兌七',8:'艮八',9:'離九'};
-const NEED=[['綜合','生'],['財運','生'],['事業','開'],['感情','休'],['人際','休'],['學業考試','景'],['居家','生'],['出行','開'],['身心休息','休']];
+const NEED=[['都可以','生'],['想求財','生'],['拚事業','開'],['談感情','休'],['好人緣','休'],['要考試','景'],['顧家裡','生'],['出遠門','開'],['想放鬆','休']];
 const TIP={開:'開門屬金，傳統用於開業、求職、遠行。',休:'休門屬水，傳統用於休養、會面、談和。',生:'生門屬土，傳統用於求財、置產、營建。',景:'景門屬火，傳統用於考試、文書、宣傳。',傷:'傷門屬木，傳統視為凶門，多用於索債、競賽。',杜:'杜門屬木，傳統視為中平，宜隱藏、防守。',死:'死門屬土，傳統視為凶門，一般行程多避開。',驚:'驚門屬金，傳統視為凶門，易有口舌驚擾。'};
 const KIND={day:'日盤',month:'月盤',year:'年盤'},HRS=['早子時 00:00–00:59','丑時 01:00–02:59','寅時 03:00–04:59','卯時 05:00–06:59','辰時 07:00–08:59','巳時 09:00–10:59','午時 11:00–12:59','未時 13:00–14:59','申時 15:00–16:59','酉時 17:00–18:59','戌時 19:00–20:59','亥時 21:00–22:59','晚子時 23:00–23:59'];
 const CAT=['便利商店','咖啡廳','超市','公園','圖書館','速食店','百貨公司','停車場'],MT='子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬',WK='日一二三四五六';
@@ -117,15 +120,16 @@ function dial(c){const on=idx(c,S.gate),K='#2a0d08';let h='<circle cx="300" cy="
 const press=(id,a,cur)=>$(id).innerHTML=a.map(([v,t])=>`<button data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('');
 const num=(id,a,b,d)=>{const v=Math.round(+$(id).value);return $(id).value!==''&&v>=a&&v<=b?v:d};
 function text(){const c=chart(S.date)[S.kind],i=idx(c,S.gate),m=num('stay',1,600,40),r=num('rest',0,600,30),t=/^\d\d:\d\d$/.test($('st').value)?$('st').value:'10:00',[H,M]=t.split(':').map(Number),e=H*60+M+m;
-  $('cmd').textContent=`${S.date.replaceAll('-','/')}（${WK[dt(S.date).getDay()]}）${NEED[S.need][0]}\n${KIND[S.kind]}${S.gate}門：${DIR[i]} ${i*45}°\n${t} 抵達選定地點，停留 ${m} 分鐘。\n${e>=1440?'隔天 ':''}${p2(Math.floor(e/60)%24)}:${p2(e%60)} 後直接回家${r?`，在家待 ${r} 分鐘再外出`:''}。\n若晚到，從實際抵達時起算。請選可合法停留的地點。`;
+  $('cmd').textContent=`${S.date.replaceAll('-','/')}（${WK[dt(S.date).getDay()]}）${NEED[S.need][0]}\n適合往${DIR[i]}走（${S.gate}門）\n${t} 到地點，待 ${m} 分鐘。\n${e>=1440?'隔天 ':''}${p2(Math.floor(e/60)%24)}:${p2(e%60)} 後直接回家${r?`，在家待 ${r} 分鐘再外出`:''}。\n若晚到，從實際抵達時起算。請選可合法停留的地點。`;
+  $('mm').textContent=m;$('bk').textContent=`中途不要繞去別的地方${r?`，回家後先待 ${r} 分鐘再出門`:''}。`;
   if(!S.end)$('clock').textContent=p2(m)+':00'}
 function draw(){const all=chart(S.date),c=all[S.kind],i=idx(c,S.gate),b=i*45,d=dt(S.date);
   $('date').value=S.date;press('needs',NEED.map((n,k)=>[k,n[0]]),S.need);press('kinds',Object.entries(KIND),S.kind);
-  $('ans').textContent=`${S.gate}門在${DIR[i]} ${b}°`;$('info').textContent=`${S.date.replaceAll('-','/')} 星期${WK[d.getDay()]}，${c.gz}${{day:'日',month:'月',year:'年'}[S.kind]}，${c.yang?'陽':'陰'}遁${'一二三四五六七八九'[c.ju-1]}局`;$('tip').textContent=TIP[S.gate];dial(c);
-  const h=homeAt(),km=+$('km').value;$('tgt').textContent=`建議地點：${DIR[i]}方`;
+  $('ans').textContent='開休生景'.includes(S.gate)?`${S.date===iso(new Date())?'今天':(d.getMonth()+1)+'/'+d.getDate()}適合往${DIR[i]}走`:`${DIR[i]}是${S.gate}門，一般會避開`;$('info').textContent=`${S.gate}門在${DIR[i]} ${b}°。${S.date.replaceAll('-','/')} 星期${WK[d.getDay()]}，${c.gz}${{day:'日',month:'月',year:'年'}[S.kind]}，${c.yang?'陽':'陰'}遁${'一二三四五六七八九'[c.ju-1]}局`;$('tip').textContent=TIP[S.gate];dial(c);
+  const h=homeAt(),km=+$('km').value;$('tgt').textContent=`往${DIR[i]}走，照這三步`;
   $('from').textContent=h?`起點：${H&&H.q===$('home').value.trim()?H.label:'你輸入的座標'}`:'';
   if(h){const t=move(h,b,km/2).map(x=>x.toFixed(6)).join(',');$('tgtp').textContent='也可以直接在 Google 地圖看這個方位：';$('cats').innerHTML=CAT.map(x=>`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x)}/@${t},16z">${x}</a>`).join('')}else{$('tgtp').textContent='';$('cats').innerHTML=''}
-  if(S.ran&&h)find(h,b,km);else{seq++;show(null,'填好住家，按「生成方位圖並推薦地點」，這裡就會出現建議地點。')}
+  if(S.ran&&h)find(h,b,km);else{seq++;show(null,'填好住家，按「看今天去哪裡」，這裡就會出現推薦的地方。')}
   const q=$('place').value.trim(),z=ll(q);
   if(!q)$('chk').textContent='';else if(!h)$('chk').textContent='請先填住家座標。';else if(!z)$('chk').textContent='讀不到這個地點的座標。';
   else{const r=rel(h,z),k=Math.round(r.b/45)%8,g=c.gates[RING[k]],off=Math.abs((r.b-k*45+540)%360-180);$('chk').textContent=r.km<.02?'這個地點和住家幾乎重疊，無法判斷方位。':`${g===S.gate?'符合':'不符合'}：在${DIR[k]} ${r.b.toFixed(1)}°，屬${g}門，離家 ${r.km.toFixed(2)} 公里，偏離中心線 ${off.toFixed(1)}°${off>18?'，接近交界':''}。`}
@@ -140,20 +144,26 @@ async function ask(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),1
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 const nav=(h,x)=>{const a=el('a','導航');a.target='_blank';a.rel='noopener';a.href=`https://www.google.com/maps/dir/?api=1&origin=${h}&destination=${x.at}`;return a};
 const how=x=>`離家 ${x.km<1?Math.round(x.km*1e3)+' 公尺':x.km.toFixed(2)+' 公里'}，方位 ${x.b.toFixed(1)}°，偏離中心線 ${x.off.toFixed(1)}°`;
-function show(l,m,h){if(!l||!l.length){$('best').replaceChildren(el('p',m));$('more').replaceChildren();return}
-  const x=l[0],a=nav(h,x);a.className='btn go';a.textContent='導航到這裡';a.style.justifySelf='start';$('best').replaceChildren(el('p',x.name,'big'),el('p',x.type+(x.addr?'，'+x.addr:'')),el('p',how(x)),a);
-  $('more').replaceChildren(...l.slice(1,6).map(y=>{const li=el('li'),d=el('div');d.append(el('b',y.name),el('div',`${y.type}，${how(y)}`,'mut'));li.append(d,nav(h,y));return li}))}
-async function find(h,b,km){const me=++seq,key=[h,b,km].join();
-  if(!memo[key]){show(null,'正在找這個方位的地點…');const c=move(h,b,km/2),e=[move(h,270,km)[1],move(h,180,km)[0],move(h,90,km)[1],move(h,0,km)[0]].map(v=>v.toFixed(5)).join();
+const warn=x=>x.edge?'，接近別的方位，不建議':x.vague?'，位置可能不準':'';
+function show(l,m,h,note,ok){if(!l){$('best').replaceChildren(el('p',m));$('more').replaceChildren();return}
+  const x=ok?l[0]:null,kids=[];if(x){const a=nav(h,x);a.className='btn go';a.textContent='帶我去';a.style.justifySelf='start';kids.push(el('p',x.name,'big'),el('p',x.type+(x.addr?'，'+x.addr:'')),el('p',`離家 ${x.km<1?Math.round(x.km*1e3)+' 公尺':x.km.toFixed(1)+' 公里'}，方向${x.off<=8?'很準':'可以'}`),a)}
+  if(note)kids.push(el('p',note,x?'mut':''));$('best').replaceChildren(...kids);
+  $('more').replaceChildren(...l.slice(x?1:0,x?6:5).map(y=>{const li=el('li'),d=el('div');d.append(el('b',y.name),el('div',`${y.type}，${how(y)}${warn(y)}`,'mut'));li.append(d,nav(h,y));return li}))}
+async function pull(h,b,km){const key=[h,b,km].join();if(memo[key])return memo[key];
+  {const c=move(h,b,km/2),e=[move(h,270,km)[1],move(h,180,km)[0],move(h,90,km)[1],move(h,0,km)[0]].map(v=>v.toFixed(5)).join();
     const rs=await Promise.allSettled(TYPES.map(([t,,w])=>ask({...(w?{SingleLine:w}:{category:t}),location:c[1].toFixed(6)+','+c[0].toFixed(6),searchExtent:e,maxLocations:50,outFields:'PlaceName,Place_addr',langCode:'ZH'})));
-    if(rs.every(r=>r.status==='rejected')){if(me===seq)show(null,inClaude?'Claude 上的頁面連不到店家查詢服務。請用下載的檔案版，或點旁邊的 Google 地圖類別。':'店家查詢失敗，請檢查網路後再按一次生成。');return}
+    if(rs.every(r=>r.status==='rejected'))return null;
     const seen=new Set(),l=[];rs.forEach((r,k)=>r.status==='fulfilled'&&r.value.forEach(p=>{const y=+p.location?.y,x=+p.location?.x,n=String(p.attributes?.PlaceName||p.address||'');if(!n||TYPES[k][2]&&!n.includes('全聯')||!isFinite(x)||!isFinite(y))return;
       const q=rel(h,[y,x]),off=Math.abs((q.b-b+540)%360-180),id=n.toLowerCase().replace(/\s/g,'')+y.toFixed(3)+x.toFixed(3);if(off>22.5||q.km>km||q.km<.05||seen.has(id))return;seen.add(id);l.push({name:n,type:TYPES[k][1],addr:String(p.attributes?.Place_addr||''),at:y.toFixed(6)+','+x.toFixed(6),km:q.km,b:q.b,off})}));
-    l.sort((x,y)=>Math.round(x.off*10)-Math.round(y.off*10)||x.km-y.km);memo[key]=l;if(rs.some(r=>r.status==='rejected'))setTimeout(()=>delete memo[key],0)
-    if(me===seq)show(l,'這個範圍內沒有找到地點，請放大搜尋範圍或換一個門。',h);return}
-  show(memo[key],'這個範圍內沒有找到地點，請放大搜尋範圍或換一個門。',h)}
+    for(const x of l){x.vague=!/[路街道巷號]/.test(x.addr);x.edge=x.off>15}
+    l.sort((x,y)=>(x.edge||x.vague)-(y.edge||y.vague)||Math.round(x.off*10)-Math.round(y.off*10)||x.km-y.km);if(rs.every(r=>r.status==='fulfilled'))memo[key]=l;return l}}
+async function find(h,b,km){const me=++seq;let l=[],got=km;show(null,'正在找這個方向的地方…');
+  for(const k of[km,...[3,5].filter(x=>x>km)]){const x=await pull(h,b,k);if(me!==seq)return;
+    if(!x)return show(null,inClaude?'Claude 上的頁面連不到店家查詢服務。請用網站版，或展開「換一個地方」用 Google 地圖找。':'店家查詢失敗，請檢查網路後再試一次。');
+    l=x;got=k;if(l.some(y=>!y.edge&&!y.vague))break}
+  const ok=l.some(y=>!y.edge&&!y.vague);show(l,'',h,ok?got>km?`${km} 公里內沒有合適的地方，已擴大到 ${got} 公里找。`:'':`${got} 公里內沒有方向夠準的地方。展開「換一個地方」，用 Google 地圖找找看。`,ok)}
 async function gen(){const q=$('home').value.trim(),m=t=>$('msg').textContent=t;m('');
-  if($('bd').value.trim()&&!bdv())return m('出生日期格式不對，請輸入 8 位數字，例如 20000101。');
+  if($('bd').value.trim()&&!bdv())return $('opt').open=true,m('出生日期格式不對，請輸入 8 位數字，例如 20000101。');
   if(!q)return m('請填住家地址或經緯度。');
   if(!homeAt()){m('正在定位地址…');$('gen').disabled=true;try{const a=(await ask({SingleLine:q,countryCode:'TWN',maxLocations:3,outFields:'Addr_type,Match_addr',langCode:'ZH'}))[0],t=a?.attributes?.Addr_type||'';
       if(!a||/^(Locality|Postal|PostalLoc|PostalExt)$/.test(t)||a.score<80)return m('找不到這個地址，請補上縣市、區和門牌，或改填經緯度。');
@@ -166,9 +176,9 @@ const HS='甲乙丙丁戊己庚辛壬癸',EB='子丑寅卯辰巳午未申酉戌�
 const LV={開:'吉門',休:'吉門',生:'吉門',景:'中平',杜:'中平',傷:'凶門',死:'凶門',驚:'凶門'},ADV={開:'適合開展新事、出門洽談。',休:'適合休息、會面、談和。',生:'適合求財、處理家務與置產。',景:'適合考試、文書與宣傳。',杜:'宜低調，適合整理與規劃。',傷:'避免衝動爭執，留意碰撞。',死:'重大決定可緩，以靜制動。',驚:'說話留餘地，避免口舌。'};
 function fall(gz,c){let g=gz[0];if(g==='甲'){let n=0;while(HS[n%10]+EB[n%12]!==gz)n++;g='戊己庚辛壬癸'[n/10]}let p=+Object.keys(c.earth).find(k=>c.earth[k]===g);if(p===5)p=2;return{p,g:c.gates[p],d:DIR[RING.indexOf(p)]}}
 function clash(y,d){const a=EB.indexOf(y[1]),b=EB.indexOf(d[1]),z='屬'+ZO[a],n=(b-a+12)%12;return n===6?z+'，今日相沖，行事宜保守。':n===0?z+'，逢本命日。':(a+b)%12===1?z+'，與當日六合。':n%4===0?z+'，與當日三合。':z+'，與當日無沖合。'}
-function mine(v){if(!v){$('two').innerHTML='<article><h3>還沒有生日</h3><p>在上方表單填好後，這裡會並排顯示今日和明日。</p></article>';return}
+function mine(v){if(!v){$('two').innerHTML='<article><h3>還沒有生日</h3><p>在上面「加上生日」填好後，這裡會並排顯示今日和明日。</p></article>';return}
   const t=iso(new Date());$('two').innerHTML=[['今日',t],['明日',add(t,1)]].map(([n,s])=>{const c=chart(s).day,y=fall(v[0],c),d=fall(v[2],c),k=idx(c,S.gate);
-    return`<article><h3>${n} ${+s.slice(5,7)}/${+s.slice(8)}（${WK[dt(s).getDay()]}）${c.gz}日</h3><p class="big">${y.g}門，${LV[y.g]}</p><p>年命${v[0][0]}落${y.d}。${ADV[y.g]}</p><p>日干${v[2][0]}落${d.d}${d.g}門，${LV[d.g]}。</p><p>${clash(v[0],c.gz).replace('今日','當日')}</p><p><b>${NEED[S.need][0]}可往${DIR[k]}</b>（${S.gate}門 ${k*45}°）</p></article>`}).join('')}
+    return`<article><h3>${n} ${+s.slice(5,7)}/${+s.slice(8)}（${WK[dt(s).getDay()]}）${c.gz}日</h3><p class="big">${y.g}門，${LV[y.g]}</p><p>年命${v[0][0]}落${y.d}。${ADV[y.g]}</p><p>日干${v[2][0]}落${d.d}${d.g}門，${LV[d.g]}。</p><p>${clash(v[0],c.gz).replace('今日','當日')}</p><p><b>建議往${DIR[k]}走</b>（${S.gate}門 ${k*45}°）</p></article>`}).join('')}
 function days(){const v=four();
   const ds=[];for(let n=0;n<14;n++){const s=add(S.base,n);if(!okd(s))break;const a=chart(s),k=idx(a.day,S.gate),p=RING[k];const q=v?fall(v[0],a.day).g:'';ds.push({s,k,q,c:v&&(EB.indexOf(a.day.gz[1])-EB.indexOf(v[0][1])+12)%12===6,m:a.month.gates[p],y:a.year.gates[p]})}
   ds.forEach(x=>x.n=1+(x.m===S.gate)+(x.y===S.gate));const mx=Math.max(...ds.map(x=>x.n));
@@ -189,13 +199,14 @@ const pick=e=>{const g=e.target.closest('[data-g]');if(g){S.gate=g.dataset.g;dra
 $('days').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(b.dataset.s)};
 $('date').onchange=e=>go(e.target.value,1);$('prev').onclick=()=>go(add(S.date,-1));$('next').onclick=()=>go(add(S.date,1));$('today').onclick=()=>go(iso(new Date()),1);
 for(const i of['home','place'])$(i).oninput=draw;$('km').onchange=draw;for(const i of['st','stay','rest'])$(i).oninput=text;$('bd').oninput=$('bh').onchange=()=>{pillars();days()};$('form').onsubmit=e=>{e.preventDefault();gen()};
-$('demo').onclick=()=>{$('bd').value='20000101';$('bh').value='7';$('home').value='台北市信義區市府路1號';$('msg').textContent='已載入範例，按下生成即可。';draw()};
+$('demo').onclick=()=>{$('bd').value='20000101';$('bh').value='7';$('home').value='台北市信義區市府路1號';gen()};
 $('apply').onclick=()=>{const o=get();if(!o.home&&!o.bd)return void($('svm').textContent='還沒有儲存過個人資料。');for(const i of['home','bd','bh'])if(typeof o[i]==='string')$(i).value=o[i];$('svm').textContent='已套用個人資料。';draw()};
 if(inClaude||!navigator.geolocation)$('geo').hidden=true;$('geo').onclick=()=>{$('msg').textContent='正在定位…';navigator.geolocation.getCurrentPosition(p=>{$('home').value=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);$('msg').textContent=`已定位，誤差約 ${Math.round(p.coords.accuracy)} 公尺。`;draw()},()=>$('msg').textContent='無法定位，請改填地址。',{enableHighAccuracy:true,timeout:15e3})};
-$('useb').onclick=()=>{if(bdv())go(bdv(),1);else $('msg').textContent='請先填出生日期。'};
+$('useb').onclick=()=>{if(bdv())go(bdv(),1);else $('msg').textContent='請先填生日。'};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('cpm').textContent='已複製，內容不含住家位置。'}catch{const r=document.createRange();r.selectNodeContents($('cmd'));getSelection().removeAllRanges();getSelection().addRange(r);$('cpm').textContent='無法自動複製，文字已選取，請手動複製。'}};
-function tick(){if(!S.end)return;const s=Math.ceil((S.end-Date.now())/1e3);if(s<=0){S.end=0;$('clock').textContent='00:00';$('clm').textContent='停留時間到，可以直接回家了。';return}$('clock').textContent=p2(Math.floor(s/60))+':'+p2(s%60)}
-$('run').onclick=()=>{S.end=Date.now()+num('stay',1,600,40)*6e4;$('clm').textContent='倒數中，請保持網頁開啟。';tick()};$('stop').onclick=()=>{S.end=0;$('clm').textContent='已取消倒數。';text()};setInterval(tick,500);
+let au=null;const ring=()=>{try{for(let i=0;i<3;i++){const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+i*.5;o.frequency.value=880;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(au.destination);o.start(t);o.stop(t+.4)}}catch{}navigator.vibrate?.([300,200,300])};
+function tick(){if(!S.end)return;const s=Math.ceil((S.end-Date.now())/1e3);if(s<=0){S.end=0;$('clock').textContent='00:00';$('clm').textContent='時間到，可以直接回家了。';ring();return}$('clock').textContent=p2(Math.floor(s/60))+':'+p2(s%60)}
+$('run').onclick=()=>{try{au||=new AudioContext();au.resume()}catch{}S.end=Date.now()+num('stay',1,600,40)*6e4;$('clm').textContent='計時中，請讓這個畫面開著。';tick()};$('stop').onclick=()=>{S.end=0;$('clm').textContent='已取消倒數。';text()};setInterval(tick,500);
 $('save').onclick=()=>{$('svm').textContent=put({...get(),home:$('home').value,bd:$('bd').value,bh:$('bh').value})?'已儲存在目前瀏覽器。':'這個瀏覽器不允許儲存。'};
 $('fav').onclick=()=>{const o=get(),a=Array.isArray(o.favs)?o.favs:[],f={d:S.date,n:S.need,g:S.gate};if(!a.some(x=>x.d===f.d&&x.n===f.n&&x.g===f.g))a.unshift(f);$('fvm').textContent=put({...o,favs:a.slice(0,30)})?'已收藏。':'這個瀏覽器不允許儲存。';favs()};
 let sure=0;$('wipe').onclick=()=>{if(!sure){sure=1;$('wipe').textContent='再按一次確認清除';setTimeout(()=>{sure=0;$('wipe').textContent='清除本機資料'},4e3);return}try{localStorage.removeItem('bamen')}catch{}for(const i of['home','bd','bh','place'])$(i).value='';sure=0;$('wipe').textContent='清除本機資料';$('fvm').textContent='已清除。';favs();draw()};
